@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Тайны словаря В.И. Даля</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body {
+            margin: 0;
+            padding: 12px;
+            background: #2c2418;
+            font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .game-container {
+            width: 100%;
+            max-width: 750px;
+            margin: 0 auto;
+            background: #fef5e6;
+            border-radius: 32px;
+            padding: 16px 14px 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+            border-bottom: 5px solid #a0714b;
+            border-top: 1px solid #ffe0b5;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 1.6rem;
+            margin: 0 0 4px;
+            color: #6b3c1a;
+            font-family: 'Georgia', serif;
+            text-shadow: 2px 2px 0 #e8d5b0;
+        }
+        .subheader {
+            font-size: 0.7rem;
+            background: #e8d5b0;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #4a2a10;
+        }
+        .score-panel {
+            background: #3b2a1a;
+            border-radius: 60px;
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffdfaa;
+            margin: 12px 0 18px;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .score-box {
+            background: #00000066;
+            padding: 2px 16px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .question-card {
+            background: #fffaf0;
+            border-radius: 28px;
+            padding: 20px 12px;
+            margin: 12px 0;
+            box-shadow: inset 0 0 0 2px #ffe0b5, 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .question-text {
+            font-size: clamp(1rem, 4.5vw, 1.3rem);
+            line-height: 1.5;
+            color: #2c2418;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .answer-input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        .answer-input {
+            flex: 2;
+            min-width: 180px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 2px solid #bc8f4b;
+            border-radius: 60px;
+            background: white;
+            font-family: inherit;
+            text-align: left;
+        }
+        .check-btn {
+            background: #7b5a3c;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 10px 24px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #462e1a;
+            transition: 0.05s linear;
+            color: #fff1cf;
+        }
+        .check-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #462e1a;
+        }
+        .check-btn:disabled {
+            background: #9e9e9e;
+            box-shadow: 0 3px 0 #757575;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 24px;
+            background: #efe3cd;
+            font-size: 0.9rem;
+        }
+        .feedback.correct {
+            background: #cdeccd;
+            color: #1a5c1a;
+        }
+        .feedback.wrong {
+            background: #f3cfd4;
+            color: #8b2a2a;
+        }
+        .next-btn {
+            background: #2e7d32;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 10px 24px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #1b5e20;
+            transition: 0.05s linear;
+            color: white;
+            margin-top: 10px;
+        }
+        .next-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #1b5e20;
+        }
+        
+       
+        .finish-btn {
+            background: #aa4c2c;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 10px 24px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #6b2a10;
+            transition: 0.05s linear;
+            color: white;
+        }
+        .finish-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #6b2a10;
+        }
+        
+        .control-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px 0 8px;
+        }
+        .name-screen {
+            text-align: center;
+            padding: 20px 8px;
+        }
+        .name-screen h2 {
+            font-size: 1.4rem;
+            color: #6b3c1a;
+        }
+        .name-input-group {
+            margin-bottom: 20px;
+        }
+        .name-input-group label {
+            display: block;
+            font-weight: bold;
+            color: #5a3e2b;
+            margin-bottom: 6px;
+        }
+        .name-input-group input {
+            width: 90%;
+            max-width: 260px;
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #bc8f4b;
+            border-radius: 60px;
+            background: white;
+            text-align: center;
+        }
+        .consent-group {
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 300px;
+        }
+        .consent-group input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #2e7d32;
+        }
+        .consent-group label {
+            font-size: 0.8rem;
+            color: #5a3e2b;
+            cursor: pointer;
+        }
+        .start-btn {
+            background: #2e7d32;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 10px 24px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #1b5e20;
+            color: white;
+        }
+        .start-btn:disabled {
+            background: #9e9e9e;
+            box-shadow: 0 3px 0 #757575;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .certificate {
+            background: #fff8e7;
+            border: 8px double #bc8f4b;
+            border-radius: 20px;
+            padding: 18px 12px;
+            margin: 15px 0;
+            position: relative;
+        }
+        .certificate h3 { font-size: 1rem; margin: 0 0 4px; color: #8b3c2a; }
+        .cert-title { font-size: 1.2rem; font-weight: bold; border-bottom: 2px solid #d4a017; display: inline-block; margin-bottom: 12px; }
+        .recipient { font-size: 1.3rem; font-weight: bold; color: #8b3c2a; margin: 12px 0; word-break: break-word; }
+        .real-stamp {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            width: 60px;
+            height: 60px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.9;
+        }
+        
+       
+        .final-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .download-btn {
+            background: #7b5a3c;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 12px 24px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #462e1a;
+            transition: 0.05s linear;
+            color: #fff1cf;
+        }
+        .download-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #462e1a;
+        }
+        .restart-btn {
+            background: #2e7d32;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 12px 24px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #1b5e20;
+            transition: 0.05s linear;
+            color: white;
+        }
+        .restart-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #1b5e20;
+        }
+        
+        .hidden { display: none; }
+        .stats-counter {
+            position: fixed;
+            bottom: 6px;
+            right: 6px;
+            font-size: 0.6rem;
+            background: rgba(0,0,0,0.4);
+            padding: 2px 8px;
+            border-radius: 20px;
+            color: #ccc;
+            pointer-events: none;
+            z-index: 999;
+        }
+        @media (max-width: 480px) {
+            .game-container { padding: 12px 10px 18px; }
+            .answer-input { min-width: 140px; }
+            .download-btn, .restart-btn { padding: 10px 18px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="header">
+        <h1>📖 Тайны словаря В.И. Даля</h1>
+        <div class="subheader">ГБУК РМЭ «Республиканский центр русской культуры»</div>
+    </div>
+
+    <div id="nameScreen">
+        <div class="name-screen">
+            <h2>📝 ВВЕДИТЕ ДАННЫЕ</h2>
+            <div class="name-input-group"><label>ИМЯ</label><input type="text" id="firstName" placeholder="Например: Анна"></div>
+            <div class="name-input-group"><label>ФАМИЛИЯ</label><input type="text" id="lastName" placeholder="Например: Петрова"></div>
+            <div class="consent-group">
+                <input type="checkbox" id="consentCheckbox">
+                <label for="consentCheckbox">Я согласен(на) на обработку персональных данных</label>
+            </div>
+            <button class="start-btn" id="startGameBtn" disabled>🔍 НАЧАТЬ ИГРУ</button>
+        </div>
+    </div>
+
+    <div id="gameInterface" class="hidden">
+        <div class="score-panel">
+            <span>🏆 ПРАВИЛЬНЫХ ОТВЕТОВ</span>
+            <span class="score-box" id="scoreDisplay">0</span>
+            <span>📖 СЛОВО <span id="currentIdxDisplay">1</span> / <span id="totalCount"></span></span>
+        </div>
+        <div class="question-card">
+            <div class="question-text" id="questionText">Загрузка...</div>
+            <div class="answer-input-group">
+                <input type="text" id="answerInput" class="answer-input" placeholder="Введите ваш ответ...">
+                <button id="checkBtn" class="check-btn">✅ ПРОВЕРИТЬ</button>
+            </div>
+            <div id="feedback" class="feedback"></div>
+            <button id="nextBtn" class="next-btn hidden">➡️ СЛЕДУЮЩЕЕ СЛОВО</button>
+        </div>
+        <div class="control-buttons">
+            <button id="finishBtn" class="finish-btn">🏁 ЗАВЕРШИТЬ</button>
+        </div>
+    </div>
+
+    <div id="finalScreen" class="hidden">
+        <div style="text-align:center">
+            <div id="certificateContainer"></div>
+            <div class="final-buttons">
+                <button class="download-btn" id="downloadCertBtn">📸 СКАЧАТЬ СЕРТИФИКАТ</button>
+                <button class="restart-btn" id="restartFromFinalBtn">🔄 НОВАЯ ИГРА</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="stats-counter" id="statsCounter">📊 тестов: 1</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+(function(){
+    
+    var allowedDomains = ['rcrk12rus.github.io', 'localhost', '127.0.0.1'];
+    var host = window.location.hostname;
+    var isAllowed = false;
+    for(var i=0;i<allowedDomains.length;i++){
+        if(host === allowedDomains[i] || host.indexOf(allowedDomains[i]+':')===0){
+            isAllowed=true; break;
+        }
+    }
+    if(!isAllowed){
+        document.body.innerHTML='<div style="text-align:center;padding:50px;color:#fff;background:#2c2418;min-height:100vh"><h1>🔒 Доступ ограничен</h1><p>Этот сайт работает только на официальном домене.</p></div>';
+        throw new Error('Domain not allowed');
+    }
+    
+    
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; });
+    document.addEventListener('selectstart', function(e){ e.preventDefault(); return false; });
+    document.addEventListener('copy', function(e){ e.preventDefault(); return false; });
+    
+    
+    const wordsData = [
+        { desc: "Чертенята, бесы, мелкая нечисть.", answer: "анчутки", variants: ["анчутки","анчутка"] },
+        { desc: "Говорить, болтать, беседовать, вести приятный разговор.", answer: "калякать", variants: ["калякать","калякаю","калякаем"] },
+        { desc: "Будний, рабочий день; рабочее время, часы.", answer: "выдень", variants: ["выдень"] },
+        { desc: "Балованный, изнеженный, избалованный человек.", answer: "дрочёный", variants: ["дрочёный","дроченый"] },
+        { desc: "Заботливо хлопотать, стараться, усердствовать для кого-то.", answer: "жандобиться", variants: ["жандобиться"] },
+        { desc: "Полка для посуды в старинной избе.", answer: "заблюдник", variants: ["заблюдник"] },
+        { desc: "Упрямиться, упираться, ломаться (вредничать и капризничать).", answer: "копырзиться", variants: ["копырзиться"] },
+        { desc: "Разиня, зевака, тот, кто смотрит по сторонам.", answer: "мимозыря", variants: ["мимозыря"] },
+        { desc: "Наоборот, на выворот, обратную сторону.", answer: "наопако", variants: ["наопако"] },
+        { desc: "Губы. «Надуть свои» — обидеться.", answer: "нюни", variants: ["нюни"] },
+        { desc: "Своеволие, строптивость, непокорный нрав.", answer: "огурство", variants: ["огурство"] },
+        { desc: "Окоченеть, заледенеть, остыть (о замёрзшем человеке).", answer: "ококоветь", variants: ["ококоветь"] },
+        { desc: "Недавно, несколько дней тому назад.", answer: "ономнясь", variants: ["ономнясь"] },
+        { desc: "Тряпка, которой берут горячий горшок из печи.", answer: "отымалка", variants: ["отымалка"] },
+        { desc: "Старинное слово для обозначения денег (от немецкого).", answer: "пенязь", variants: ["пенязь"] },
+        { desc: "Громко, шумно расхохотаться, начать хохотать.", answer: "разгаляндаться", variants: ["разгаляндаться"] },
+        { desc: "Ватага, толпа, шайка, сброд.", answer: "сарынь", variants: ["сарынь"] },
+        { desc: "Чужой, чудак, малоумный, дурак.", answer: "странь", variants: ["странь"] },
+        { desc: "Спор, борьба, препирание, тяжба.", answer: "супря", variants: ["супря"] },
+        { desc: "Подслащённый мёдом или чем-то сладким.", answer: "сычёный", variants: ["сычёный","сыченый"] },
+        { desc: "Нажива, пожива, взятка или дармовщина.", answer: "хабара", variants: ["хабара"] },
+        { desc: "Ловкий, опытный, умелый в своём деле.", answer: "хупавый", variants: ["хупавый"] },
+        { desc: "Неряха, растрёпа, замарашка, неопрятный человек.", answer: "хухря", variants: ["хухря"] },
+        { desc: "Замараться, выпачкаться, изгваздаться.", answer: "умурзиться", variants: ["умурзиться"] },
+        { desc: "Ужимка, уловка, обманное движение или хитрость.", answer: "фигля", variants: ["фигля"] },
+        { desc: "Клевета, наговор, напрасное обвинение.", answer: "напраслина", variants: ["напраслина"] },
+        { desc: "Дармоед, тунеядец, тот, кто живёт за чужой счёт.", answer: "захребетник", variants: ["захребетник"] },
+        { desc: "Тяжкое время, нужда, бедность, напасти.", answer: "злыдни", variants: ["злыдни"] },
+        { desc: "Постепенно, помаленьку, не вдруг, не сразу.", answer: "исподволь", variants: ["исподволь"] },
+        { desc: "Злой, жестокий человек, который как бы «ест» людей.", answer: "лютоед", variants: ["лютоед"] },
+        { desc: "Всё хмельное (пиво, вино, брага).", answer: "мозголом", variants: ["мозголом"] },
+        { desc: "Лоботряс, пустозвон, дурак.", answer: "мозготряс", variants: ["мозготряс"] },
+        { desc: "Лентяй, лежебока, неподвижный как бревно.", answer: "лежень", variants: ["лежень"] },
+        { desc: "Можно. Антоним к слову «нельзя».", answer: "льзя", variants: ["льзя","льзи"] },
+        { desc: "Пугало, страшилище, урод — то, на что страшно смотреть.", answer: "страхолюд", variants: ["страхолюд"] },
+        { desc: "Бранчливый человек, сквернослов, ругатель.", answer: "обругай", variants: ["обругай"] },
+        { desc: "Перед, польза, толк, выгода от дела.", answer: "прок", variants: ["прок"] },
+        { desc: "Лунатик, человек, который ходит во сне.", answer: "сноброд", variants: ["сноброд"] },
+        { desc: "Заголовок, название книги.", answer: "титла", variants: ["титла"] },
+        { desc: "Солдат, воин, служивый (устаревшее).", answer: "желдак", variants: ["желдак"] },
+        { desc: "Неулыба, суровый человек, которого трудно развеселить.", answer: "неулыба", variants: ["неулыба"] },
+        { desc: "Глупец, простофиля, разиня.", answer: "роззява", variants: ["роззява"] },
+        { desc: "Необычное, чудесное событие; диво, чудо.", answer: "невидаль", variants: ["невидаль"] },
+        { desc: "Противник, неприятель, враг.", answer: "супостат", variants: ["супостат"] },
+        { desc: "Дрянь, сброд, всё ничтожное и негодное.", answer: "шушера", variants: ["шушера"] },
+        { desc: "Рожа, уродливая физиономия.", answer: "образина", variants: ["образина"] },
+        { desc: "Засуха, сухой ветер, бедствие для урожая.", answer: "суховей", variants: ["суховей"] },
+        { desc: "Наставник, воспитатель, тот, кто ведёт за собой.", answer: "ментор", variants: ["ментор"] },
+        { desc: "Языческий славянский бог солнца.", answer: "ярило", variants: ["ярило"] },
+        { desc: "Старинное название русской печи без трубы, которую топили «по-чёрному».", answer: "кожур", variants: ["кожур"] },
+        { desc: "Площадка перед русской печью между устьем и топкой.", answer: "шесток", variants: ["шесток"] },
+        { desc: "Низкий выступ у русской печи, на котором можно было лежать и греться.", answer: "лежанка", variants: ["лежанка"] },
+        { desc: "Приспособление для перемешивания дров в печи (родственник кочерги).", answer: "кочерга", variants: ["кочерга"] },
+        { desc: "Вьюга, метель, снежная буря.", answer: "кура", variants: ["кура","хурта"] },
+        { desc: "Мокрый снег с дождём, слякоть.", answer: "чичер", variants: ["чичер"] },
+        { desc: "Пороша, свежевыпавший рыхлый снег.", answer: "пороша", variants: ["пороша"] },
+        { desc: "Оледеневший сверху тонкой корой снег.", answer: "чир", variants: ["чир"] },
+        { desc: "Крестьянская обувь, сплетённая из лыка.", answer: "лапоть", variants: ["лапоть","лапти"] },
+        { desc: "Старинный женский головной убор, который носили замужние женщины.", answer: "кокошник", variants: ["кокошник"] },
+        { desc: "Одежда, мужская и женская; распашная, с рукавами, длинная.", answer: "кафтан", variants: ["кафтан"] },
+        { desc: "Старинная мужская одежда из домотканого сукна.", answer: "армяк", variants: ["армяк","холщевик"] },
+        { desc: "Трапеза, обед, угощение.", answer: "снедь", variants: ["снедь","снѣдь"] },
+        { desc: "Манера петь с характерными народными переливами.", answer: "подголосок", variants: ["подголосок","подголоски"] },
+        { desc: "Сплетённый из веток пучок для парки в бане.", answer: "веник", variants: ["веник"] },
+        { desc: "Тонкая длинная щепка от сухого полена, которой освещали избу.", answer: "лучина", variants: ["лучина"] },
+        { desc: "Детская игра, в которой снежные комья бросают друг в друга.", answer: "снежки", variants: ["снежки"] },
+        { desc: "Крупный, ярко-красный брусок, из которого делали игрушки.", answer: "малахит", variants: ["малахит","ярь"] },
+        { desc: "Узорчатый столовый набор из дерева с хохломской росписью.", answer: "хохлома", variants: ["хохлома"] },
+        { desc: "Маленькое торговое судно, лодка с палубой.", answer: "паузок", variants: ["паузок"] },
+        { desc: "Злой дух, домовой, чертёнок.", answer: "анчутка", variants: ["анчутка","анчутки"] },
+        { desc: "Чудовище, дракон, герой былин.", answer: "змей горыныч", variants: ["змей горыныч","горыныч"] },
+        { desc: "Персонаж славянской мифологии, живущий в лесу.", answer: "леший", variants: ["леший"] },
+        { desc: "Женский дух, живущий в воде; русалка.", answer: "кикимора", variants: ["кикимора"] },
+        { desc: "День Ивана Купалы, когда ищут цветущий папоротник.", answer: "иванов день", variants: ["иванов день"] },
+        { desc: "Окончательное соглашение между родителями жениха и невесты.", answer: "сговор", variants: ["сговор"] },
+        { desc: "Деревенские вечерние посиделки молодёжи.", answer: "посиделки", variants: ["посиделки"] },
+        { desc: "Знакомство жениха и его родственников с невестой.", answer: "смотрины", variants: ["смотрины"] },
+        { desc: "Узор из переплетающихся линий и цветов в народном искусстве.", answer: "орнамент", variants: ["орнамент","вязь"] },
+        { desc: "Крестьянская повозка, телега для перевозки грузов.", answer: "воз", variants: ["воз","телега"] },
+        { desc: "Обрядовое печенье в виде птичек, которое пекли весной.", answer: "жаворонки", variants: ["жаворонки"] },
+        { desc: "Искусный мастер, особенно в области резьбы по дереву.", answer: "умелец", variants: ["умелец","резчик"] },
+        { desc: "Русский народный инструмент с тремя струнами и круглым корпусом.", answer: "балалайка", variants: ["балалайка"] },
+        { desc: "Народный струнный щипковый инструмент с корпусом-коробочкой.", answer: "домра", variants: ["домра"] },
+        { desc: "Русская народная пляска с дробными шагами.", answer: "трепак", variants: ["трепак","барыня"] },
+        { desc: "Лёгкое женское платье без рукавов, поверх рубахи.", answer: "сарафан", variants: ["сарафан"] },
+        { desc: "Свадебный обряд, когда жених выкупал невесту.", answer: "выкуп", variants: ["выкуп"] },
+        { desc: "Праздник проводов зимы; главное блюдо — блины.", answer: "масленица", variants: ["масленица"] },
+        { desc: "Злак, из которого делали чёрный хлеб.", answer: "рожь", variants: ["рожь"] },
+        { desc: "Длинный деревянный дом, характерный для северных регионов России.", answer: "изба", variants: ["изба"] },
+        { desc: "Орудие пахоты — деревянный плуг.", answer: "соха", variants: ["соха"] },
+        { desc: "Старинный напиток из мёда и воды с пряностями.", answer: "мёд", variants: ["мёд","мед"] }
+    ];
+    
+    
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let gameActive = false;
+    let questionAnswered = false;
+    let userName = "", userLastName = "";
+    let totalScore = 0;
+    
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwzejN6xS4BkzCnsMNH9iga83BoINBBFiWJgK0KwOlveXuDNbwPcw3eeA7h999VZ2Vb/exec";
+    
+    // DOM элементы
+    const nameDiv = document.getElementById("nameScreen");
+    const gameDiv = document.getElementById("gameInterface");
+    const finalDiv = document.getElementById("finalScreen");
+    const questionText = document.getElementById("questionText");
+    const answerInput = document.getElementById("answerInput");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const scoreSpan = document.getElementById("scoreDisplay");
+    const idxSpan = document.getElementById("currentIdxDisplay");
+    const totalSpan = document.getElementById("totalCount");
+    const feedbackDiv = document.getElementById("feedback");
+    const startBtn = document.getElementById("startGameBtn");
+    const consentCheckbox = document.getElementById("consentCheckbox");
+    const firstNameInput = document.getElementById("firstName");
+    const lastNameInput = document.getElementById("lastName");
+    const downloadBtn = document.getElementById("downloadCertBtn");
+    const restartBtn = document.getElementById("restartFromFinalBtn");
+    
+    // Счётчик тестов
+    let totalTests = localStorage.getItem('dalTotalTests');
+    totalTests = totalTests ? parseInt(totalTests)+1 : 1;
+    localStorage.setItem('dalTotalTests', totalTests);
+    document.getElementById('statsCounter').innerHTML = '📊 тестов: ' + totalTests;
+    
+    function getRandomQuestions(count) {
+        let shuffled = [...wordsData];
+        for(let i=shuffled.length-1;i>0;i--){
+            let j=Math.floor(Math.random()*(i+1));
+            [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+        }
+        return shuffled.slice(0,count);
+    }
+    
+    function checkFormValidity() {
+        const firstName = firstNameInput.value.trim();
+        const lastName = lastNameInput.value.trim();
+        const isConsent = consentCheckbox.checked;
+        startBtn.disabled = !(firstName && lastName && isConsent);
+    }
+    
+    firstNameInput.addEventListener('input', checkFormValidity);
+    lastNameInput.addEventListener('input', checkFormValidity);
+    consentCheckbox.addEventListener('change', checkFormValidity);
+    
+    function startGame() {
+        const firstName = firstNameInput.value.trim();
+        const lastName = lastNameInput.value.trim();
+        if(!firstName || !lastName){
+            alert("Введите имя и фамилию");
+            return;
+        }
+        if(!consentCheckbox.checked){
+            alert("Необходимо согласие на обработку персональных данных");
+            return;
+        }
+        userName = firstName;
+        userLastName = lastName;
+        currentQuestions = getRandomQuestions(15);
+        currentIndex = 0;
+        userAnswers = new Array(currentQuestions.length).fill(false);
+        totalScore = 0;
+        gameActive = true;
+        questionAnswered = false;
+        totalSpan.innerText = currentQuestions.length;
+        scoreSpan.innerText = "0";
+        nameDiv.classList.add("hidden");
+        gameDiv.classList.remove("hidden");
+        loadQuestion();
+    }
+    
+    function loadQuestion() {
+        if(!gameActive || currentIndex >= currentQuestions.length) return;
+        const q = currentQuestions[currentIndex];
+        questionText.innerText = q.desc;
+        answerInput.value = "";
+        feedbackDiv.innerHTML = "";
+        feedbackDiv.className = "feedback";
+        checkBtn.disabled = false;
+        nextBtn.classList.add("hidden");
+        questionAnswered = false;
+        answerInput.focus();
+        idxSpan.innerText = currentIndex + 1;
+        scoreSpan.innerText = totalScore;
+    }
+    
+    function checkAnswer() {
+        if(!gameActive || questionAnswered) return;
+        const userAnswer = answerInput.value.trim().toLowerCase().replace(/[ё]/g, 'е');
+        const q = currentQuestions[currentIndex];
+        let isCorrect = false;
+        for(let variant of q.variants){
+            if(userAnswer === variant.toLowerCase().replace(/[ё]/g, 'е') || 
+               userAnswer === variant.toLowerCase().replace(/[ё]/g, 'е') + "ь" ||
+               userAnswer === variant.toLowerCase().replace(/[ё]/g, 'е').slice(0,-1)){
+                isCorrect = true;
+                break;
+            }
+        }
+        if(isCorrect && !userAnswers[currentIndex]){
+            userAnswers[currentIndex] = true;
+            totalScore++;
+            scoreSpan.innerText = totalScore;
+            feedbackDiv.innerHTML = `✅ ПРАВИЛЬНО! «${q.answer}» — ${q.desc.toLowerCase()}`;
+            feedbackDiv.className = "feedback correct";
+        } else if(isCorrect && userAnswers[currentIndex]){
+            feedbackDiv.innerHTML = `⚠️ Вы уже отвечали на этот вопрос правильно. Ответ: «${q.answer}»`;
+            feedbackDiv.className = "feedback";
+        } else {
+            feedbackDiv.innerHTML = `❌ НЕПРАВИЛЬНО. Правильный ответ: «${q.answer}». ${q.desc.toLowerCase()}`;
+            feedbackDiv.className = "feedback wrong";
+        }
+        questionAnswered = true;
+        checkBtn.disabled = true;
+        nextBtn.classList.remove("hidden");
+    }
+    
+    function nextQuestion() {
+        if(!gameActive) return;
+        if(!questionAnswered){
+            feedbackDiv.innerHTML = "⚠️ Сначала проверьте ответ!";
+            feedbackDiv.className = "feedback wrong";
+            return;
+        }
+        if(currentIndex + 1 < currentQuestions.length){
+            currentIndex++;
+            loadQuestion();
+        } else {
+            finishGame();
+        }
+    }
+    
+    async function saveToGoogleSheets(scoreValue, totalValue, percentValue) {
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    firstName: userName,
+                    lastName: userLastName,
+                    score: scoreValue,
+                    total: totalValue,
+                    percent: percentValue
+                })
+            });
+        } catch(e) {}
+    }
+    
+    async function finishGame() {
+        gameActive = false;
+        const percent = Math.round((totalScore / currentQuestions.length) * 100);
+        await saveToGoogleSheets(totalScore, currentQuestions.length, percent);
+        showCertificate();
+        gameDiv.classList.add("hidden");
+        finalDiv.classList.remove("hidden");
+        confettiEffect();
+    }
+    
+    function showCertificate() {
+        let percent = Math.round((totalScore / currentQuestions.length) * 100);
+        let grade = percent>=100 ? "🌟 ОТЛИЧНО" : (percent>=80 ? "📚 ХОРОШО" : (percent>=60 ? "👍 УДОВЛЕТВОРИТЕЛЬНО" : "📖 ПОПРОБУЙТЕ ЕЩЁ"));
+        let html = `<div class="certificate" id="certForDownload"><h3>⚜️ СЕРТИФИКАТ ⚜️</h3><div class="cert-title">Тайны словаря В.И. Даля</div><div class="recipient">${userName} ${userLastName}</div><div class="score-text">прошёл(ла) викторину по старинным русским словам<br>и угадал(а) <span class="score-value">${totalScore} из ${currentQuestions.length}</span> слов (${percent}%)</div><div class="score-text">${grade}</div><div class="org-name">ГБУК РМЭ «Республиканский центр русской культуры»</div><div class="year">г. Йошкар-Ола, 2026 год</div><div class="real-stamp" style="background-image: url('ПЕЧАТЬ.png')"></div></div>`;
+        document.getElementById("certificateContainer").innerHTML = html;
+    }
+    
+    function confettiEffect(){
+        for(let i=0;i<40;i++){
+            let d = document.createElement("div");
+            d.style.position = "fixed";
+            d.style.width = Math.random()*8+4 + "px";
+            d.style.height = d.style.width;
+            d.style.backgroundColor = ["#ff0000","#00ff00","#ffaa00","#ff44cc"][Math.floor(Math.random()*4)];
+            d.style.left = Math.random()*100 + "%";
+            d.style.top = "-20px";
+            d.style.borderRadius = "50%";
+            d.style.pointerEvents = "none";
+            d.style.zIndex = "9999";
+            document.body.appendChild(d);
+            let start = performance.now();
+            let dur = 1500 + Math.random()*1000;
+            let leftPos = parseFloat(d.style.left);
+            function animate(now){
+                let progress = Math.min((now-start)/dur, 1);
+                d.style.top = progress * window.innerHeight + 20 + "px";
+                d.style.left = leftPos + Math.sin(progress * Math.PI * 3) * 25 + "px";
+                d.style.opacity = 1 - progress;
+                if(progress < 1) requestAnimationFrame(animate);
+                else d.remove();
+            }
+            requestAnimationFrame(animate);
+        }
+    }
+    
+    async function downloadCertificate(){
+        let el = document.getElementById("certForDownload");
+        if(!el) return;
+        let canvas = await html2canvas(el, { scale: 2, backgroundColor: "#fff8e7" });
+        let link = document.createElement("a");
+        link.download = `dal_certificate_${userName}_${userLastName}_2026.png`;
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+    
+    function fullReset(){
+        finalDiv.classList.add("hidden");
+        nameDiv.classList.remove("hidden");
+        firstNameInput.value = "";
+        lastNameInput.value = "";
+        consentCheckbox.checked = false;
+        checkFormValidity();
+    }
+    
+    startBtn.onclick = startGame;
+    checkBtn.onclick = checkAnswer;
+    nextBtn.onclick = nextQuestion;
+    finishBtn.onclick = finishGame;
+    downloadBtn.onclick = downloadCertificate;
+    restartBtn.onclick = fullReset;
+    
+    answerInput.addEventListener('keypress', function(e) {
+        if(e.key === 'Enter' && gameActive && !questionAnswered) {
+            checkAnswer();
+        }
+    });
+    
+    checkFormValidity();
+})();
+</script>
+</body>
+</html>
